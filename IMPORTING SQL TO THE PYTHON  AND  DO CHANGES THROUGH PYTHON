@@ -1,0 +1,140 @@
+import mysql.connector
+from tabulate import tabulate
+con=mysql.connector.connect(host="localhost",user="root",password="root",database="sys")
+cur=con.cursor()
+ 
+ #DISPLAYING ALL  FUNCTION 
+ 
+def display_all():
+    cur.execute("select * from student1;")
+    table = cur.fetchall()
+    print(tabulate(table, headers=["SNO", "NAME", "ENGLISH", "MATHS", "SCIENCE", "SOCIAL", "TAMIL", "TOTAL", "PERCENTAGE"]))
+
+ #DISPLAYING  ONE FUNCTION 
+
+def display_one():
+    name=input("enter name")
+    cur.execute("select * from student1 where NAME=%s;",(name,))
+    table = cur.fetchall()
+    print(tabulate(table, headers=["SNO", "NAME", "ENGLISH", "MATHS", "SCIENCE", "SOCIAL", "TAMIL", "TOTAL", "PERCENTAGE"]))
+
+ #INSERTING FUNCTION 
+
+def insert():
+    SNO=  input("enter SNO  :")
+    NAME=input("Name : ")
+    ENGLISH=float(input("English mark:"))
+    MATHS=float(input("Maths mark:"))
+    SCIENCE=float(input("Science mark:"))
+    SOCIAL=float(input("social mark:"))
+    TAMIL=float(input("tamil mark:"))
+    TOTAL=ENGLISH+MATHS+SCIENCE+SOCIAL+TAMIL
+    PERCENTAGE=TOTAL/5
+    cur.execute("INSERT INTO student1 VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s);",(SNO, NAME, ENGLISH, MATHS, SCIENCE, SOCIAL, TAMIL, TOTAL, PERCENTAGE))
+    con.commit()
+
+#NAME CHANGING FUNTION
+
+def namechange():
+    NAME=input("enter new name :")
+    SNO=int(input("enter sno  :"))
+    cur.execute("UPDATE student1 SET NAME=%s WHERE sno=%s;", (NAME, SNO))
+    con.commit()
+
+#MARK CHANGING FUNTIONS
+
+def ENGLISH():
+    STUDENTID=int(input("enter STUDENTID :"))
+    ENGLISH=int(input("enter english mark"))
+    cur.execute("UPDATE student1 SET ENGLISH=%s WHERE STUDENTID=%s;", (ENGLISH, STUDENTID))
+    con.commit()
+def TAMIL():
+    STUDENTID=int(input("enter STUDENTID :"))
+    TAMIL=int(input("enter TAMIL mark"))
+    cur.execute("UPDATE student1 SET TAMIL=%s WHERE STUDENTID=%s;", (TAMIL, STUDENTID))
+    con.commit()
+
+def MATHS():
+    STUDENTID=int(input("enter STUDENTID :"))
+    MATHS=int(input("enter MATHS mark"))
+    cur.execute("UPDATE student1 SET MATHS=%s WHERE STUDENTID=%s;", (MATHS, STUDENTID))
+    con.commit()
+
+def SCIENCE():
+    STUDENTID=int(input("enter STUDENTID :"))
+    SCIENCE=int(input("enter SCIENCE mark"))
+    cur.execute("UPDATE student1 SET SCIENCE=%s WHERE STUDENTID=%s;", (SCIENCE, STUDENTID))
+    con.commit()
+
+def SOCIAL():
+    STUDENTID=int(input("enter STUDENTID :"))
+    SOCIAL=int(input("enter SOCIAL mark"))
+    cur.execute("UPDATE student1 SET SOCIAL=%s WHERE STUDENTID=%s;", (SOCIAL, STUDENTID))
+    con.commit()
+
+#TOTAL & PERCENT CHANGING FUNTION
+
+def TOTAL_percent():
+    SNO=input("enter SNO :")
+    cur.execute("UPDATE student1 SET TOTAL=(ENGLISH+MATHS+SOCIAL+TAMIL),PERCENTAGE=(ENGLISH+MATHS+SOCIAL+TAMIL)/4 WHERE sno=%s;", (SNO,))
+    con.commit()
+
+#DELEAT FUNTION
+
+def delete():
+    s=input("enter sno")
+    cur.execute("delete  from student1 where sno=%s;",(s,))
+    table = cur.fetchall()
+    print(tabulate(table, headers=["SNO", "NAME", "ENGLISH", "MATHS", "SCIENCE", "SOCIAL", "TAMIL", "TOTAL", "PERCENTAGE"]))
+    con.commit()
+    print("done")
+  
+ 
+
+   
+    
+    
+
+while True:
+    print("1.display all")
+    print("2.display one")
+    print("3.insert")
+    print("4.namechange")
+    print("5.modify ENGLISH mark")
+    print("6.modify TAMIL mark")
+    print("7.modify MATHS mark")
+    print("8.modify SCIENCE mark")
+    print("9.modify SOCIAL mark")
+    print("10.TOTAL")
+    print("11.PERCENTAGE")
+    print("12.delete")
+    print("13.exit")
+    a=int(input("enter your choice :"))
+    if a == 1:
+        display_all()
+    elif a == 2 :
+        display_one()
+    elif a == 3 :
+        insert()
+    elif a == 4 :
+        namechange()
+    elif a == 5 :
+        ENGLISH()
+    elif a == 6 :
+        TAMIL()
+    elif a == 7 :
+        MATHS()
+    elif a == 8 :
+        SCIENCE()
+    elif a == 9 :
+        SOCIAL()
+    elif a == 10 :
+        TOTAL()
+    elif a == 11 :
+        PERCENTAGE()-
+    elif a == 12 :
+        delete()
+    elif a== 13:
+        exit()
+    else:
+       print("invalid number")
